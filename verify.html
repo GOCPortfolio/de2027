@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Guest check-in</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+:root{--deep:#06301f;--main:#0b5a3a;--gold:#F5BD02;--ivory:#FFFFF0}
+*{box-sizing:border-box}body{margin:0;font:18px/1.5 Georgia,serif;background:var(--deep);color:var(--ivory);padding:20px 16px 60px}
+main{max-width:460px;margin:0 auto}h1{font-size:1.6rem;color:var(--gold);margin:.2rem 0 1rem;text-align:center}
+label{display:block;font:600 .75rem/1 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;margin:1rem 0 .4rem}
+input{width:100%;min-height:50px;padding:.6rem .8rem;font:inherit;border-radius:8px;border:1.5px solid #c9c29a;background:#fff;color:#12352a}
+button{min-height:52px;width:100%;margin-top:.8rem;border:0;border-radius:999px;font:600 .85rem system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--gold);color:var(--deep);cursor:pointer}
+button.ghost{background:none;border:1.5px solid var(--gold);color:var(--gold)}
+.res{margin-top:1.2rem;padding:1.2rem;border-radius:12px;text-align:center;font-size:1.1rem}
+.ok{background:#14693f}.warn{background:#8a6400}.bad{background:#8e1f1a}
+.res b{display:block;font-size:1.5rem}details{margin-top:1.4rem;opacity:.9}summary{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Guest check-in</h1>
+  <label for="code">Guest code</label>
+  <input id="code" autocomplete="off" autocapitalize="characters" placeholder="DE27-XXXXXXXX">
+  <button id="go" type="button">Look up guest</button>
+  <div id="out" role="status" aria-live="polite"></div>
+  <details id="setup">
+    <summary>Setup (once per phone)</summary>
+    <label for="ep">Apps Script Web App URL</label><input id="ep" placeholder="https://script.google.com/macros/s/.../exec">
+    <label for="key">Admin PIN</label><input id="key" type="password" autocomplete="off">
+    <button id="save" class="ghost" type="button">Save</button>
+  </details>
+</main>
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  function st(k,v){try{if(v===undefined)return localStorage.getItem(k)||'';localStorage.setItem(k,v)}catch(e){return ''}}
+  $('#ep').value=st('v-ep'); $('#key').value=st('v-key');
+  if(!$('#ep').value||!$('#key').value) $('#setup').open=true;
+  $('#save').onclick=function(){st('v-ep',$('#ep').value.trim());st('v-key',$('#key').value.trim());$('#setup').open=false;show('ok','Saved','');};
+  function show(cls,h,s,btn){var o=$('#out');o.innerHTML='';var d=document.createElement('div');d.className='res '+cls;var b=document.createElement('b');b.textContent=h;d.appendChild(b);if(s){var p=document.createElement('span');p.textContent=s;d.appendChild(p)}o.appendChild(d);if(btn)o.appendChild(btn)}
+  function call(action,code){
+    var u=st('v-ep'),k=st('v-key'); if(!u||!k){$('#setup').open=true;show('bad','Setup needed','Enter the URL and PIN below.');return Promise.reject()}
+    return fetch(u+(u.indexOf('?')>-1?'&':'?')+'action='+action+'&code='+encodeURIComponent(code)+'&key='+encodeURIComponent(k)).then(function(r){return r.json()});
+  }
+  function lookup(){
+    var code=$('#code').value.trim().toUpperCase(); if(!code){return}
+    show('warn','Checking…','');
+    call('lookup',code).then(function(d){
+      if(!d.ok){show('bad',d.error==='wrong key'?'Wrong PIN':'NOT FOUND','This code is not on the list.');return}
+      if(String(d.attending).indexOf('decline')>-1){show('bad','Declined RSVP',d.name);return}
+      var guests=d.guests+(d.guests==1?' guest':' guests');
+      if(d.alreadyCheckedIn){show('warn','ALREADY CHECKED IN',d.name+' · '+guests+(d.checkedInAt?' · '+new Date(d.checkedInAt).toLocaleTimeString():''));return}
+      var b=document.createElement('button');b.textContent='Check in '+guests;
+      b.onclick=function(){call('checkin',code).then(function(x){show(x.ok&&x.justCheckedIn?'ok':'warn',x.justCheckedIn?'WELCOME':'Already checked in',x.name+' · '+guests)})};
+      show('ok','Valid: '+d.name,guests,b);
+    }).catch(function(){ if(!$('#out').firstChild||$('#out').textContent.indexOf('Setup')<0) show('bad','Could not reach the list','Check the internet and the URL.')});
+  }
+  $('#go').onclick=lookup; $('#code').addEventListener('keydown',function(e){if(e.key==='Enter')lookup()});
+  var c=new URLSearchParams(location.search).get('c'); if(c){$('#code').value=c; if(st('v-ep')&&st('v-key'))lookup();}
+})();
+</script>
+</body>
+</html>

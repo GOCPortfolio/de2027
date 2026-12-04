@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CID &amp; Nze | #DE2027</title>
+<meta name="description" content="You are invited to celebrate our union in marriage.">
+<meta name="theme-color" content="#06301f">
+<!-- LINK PREVIEW: addresses below point to https://gocportfolio.github.io/de2027/ . Change them if you move to a custom domain. -->
+<link rel="canonical" href="https://gocportfolio.github.io/de2027/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CID &amp; Nze">
+<meta property="og:title" content="CID &amp; Nze | #DE2027">
+<meta property="og:description" content="You are invited to celebrate our union in marriage.">
+<meta property="og:url" content="https://gocportfolio.github.io/de2027/">
+<meta property="og:image" content="https://gocportfolio.github.io/de2027/assets/og-image-2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A sealed emerald envelope with the initials D&amp;E and the words You are invited">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CID &amp; Nze | #DE2027">
+<meta name="twitter:description" content="You are invited to celebrate our union in marriage.">
+<meta name="twitter:image" content="https://gocportfolio.github.io/de2027/assets/og-image-2.jpg">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="assets/envelope-card.webp">
+<link rel="preload" as="image" href="assets/hero-1.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Montserrat:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Montserrat:wght@400;500;600&display=swap"></noscript>
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.className += ' js';</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ============ ENVELOPE INTRO ============ -->
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Wedding invitation. Tap the seal to open.">
+  <p class="intro-guest script" id="introGuest" hidden></p>
+  <div class="env" id="env">
+    <div class="env-back"></div>
+    <div class="env-card" id="envCard"><img src="assets/envelope-card.webp" width="900" height="1050" alt="CID and Nze" decoding="async"></div>
+    <div class="env-side env-left"></div>
+    <div class="env-side env-right"></div>
+    <div class="env-side env-bottom"></div>
+    <div class="env-flap" id="envFlap"><i class="flap-front"></i><i class="flap-back"></i></div>
+    <img class="env-flowers" id="envFlowers" src="assets/floral-sm.webp" width="420" height="416" alt="">
+    <button class="seal" id="seal" type="button" aria-label="Open the invitation">
+      <span class="seal-half seal-l" aria-hidden="true"></span>
+      <span class="seal-half seal-r" aria-hidden="true"></span>
+      <span class="seal-spark" id="sealSpark" aria-hidden="true"></span>
+    </button>
+    <p class="env-invited">YOU ARE INVITED</p>
+  </div>
+  <p class="intro-hint" id="introHint">Tap the seal to open</p>
+  <button class="intro-skip" id="introSkip" type="button">Skip</button>
+</div>
+
+<button class="sound-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="Turn music off">
+  <svg class="ico-on" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg>
+  <svg class="ico-off" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div id="site">
+<main id="main">
+
+<!-- ============ 1. HERO ============ -->
+<section class="hero" id="top" aria-label="Welcome">
+  <div class="hero-media" id="heroMedia" role="group" aria-roledescription="carousel" aria-label="Photos of the couple"></div>
+  <div class="hero-body">
+    <p class="hero-tag reveal" data-cfg="hashtag"></p>
+    <p class="hero-theme reveal" data-cfg="tagline"></p>
+    <h1 class="hero-names reveal">
+      <span class="script gold-text" data-cfg="bride.short"></span>
+      <span class="amp gold-text">&amp;</span>
+      <span class="script gold-text" data-cfg="groom.short"></span>
+    </h1>
+    <p class="hero-date reveal" data-cfg="date.display"></p>
+    <p class="hero-city reveal" data-cfg="date.place"></p>
+    <a class="scroll-cue" href="#invitation" aria-label="Scroll to the invitation"><span></span></a>
+  </div>
+</section>
+
+<!-- ============ 2. INVITATION CARD ============ -->
+<section class="sec sec-card" id="invitation" aria-labelledby="cardTitle">
+  <div class="wrap">
+    <article class="card reveal">
+      <img class="flor flor-tl" src="assets/floral.webp" width="671" height="665" alt="" loading="lazy" decoding="async">
+      <img class="flor flor-br" src="assets/floral.webp" width="671" height="665" alt="" loading="lazy" decoding="async">
+      <div class="card-in">
+        <img class="card-logo" src="assets/rings.webp" width="560" height="417" alt="Wedding rings and roses" loading="lazy">
+        <p class="card-tag" data-cfg="hashtag"></p>
+        <p class="card-theme" data-cfg="tagline"></p>
+        <p class="card-guest script gold-text" id="cardGuest" hidden></p>
+        <p class="card-blessing" id="cardTitle">With the consent and blessings of both families</p>
+
+        <div class="person">
+          <p class="p-title"><span data-cfg="bride.title"></span></p>
+          <p class="p-given" data-cfg="bride.given"></p>
+          <p class="p-sur script gold-text" data-cfg="bride.surname"></p>
+          <p class="p-parents" data-cfg="bride.parents"></p>
+        </div>
+        <div class="amp-divider" aria-hidden="true"><img src="assets/swash.svg" alt="" width="220" height="24"><span class="script gold-text">&amp;</span><img src="assets/swash.svg" alt="" width="220" height="24"></div>
+        <div class="person">
+          <p class="p-title"><span data-cfg="groom.title"></span></p>
+          <p class="p-given" data-cfg="groom.given"></p>
+          <p class="p-sur script gold-text" data-cfg="groom.surname"></p>
+          <p class="p-parents" data-cfg="groom.parents"></p>
+        </div>
+
+        <p class="card-invite">Joyfully invite you to celebrate our union in marriage on</p>
+        <p class="card-date gold-text" data-cfg="date.display"></p>
+        <p class="card-time">at <span data-cfg="date.time"></span> prompt</p>
+
+        <h2 class="mini-h">Colours of the Day</h2>
+        <ul class="swatches" id="swatchesCard" aria-label="Colours of the day"></ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 3. COUNTDOWN ============ -->
+<section class="sec sec-dark" id="countdown" aria-labelledby="cdH">
+  <div class="wrap center">
+    <h2 class="h-script script gold-text reveal" id="cdH">Counting down</h2>
+    <p class="lede reveal">to the day we say &ldquo;I do&rdquo;</p>
+    <div class="cd reveal" id="cd" role="timer" aria-live="off">
+      <div class="cd-cell"><b id="cdD">0</b><span>Days</span></div>
+      <div class="cd-cell"><b id="cdH2">0</b><span>Hours</span></div>
+      <div class="cd-cell"><b id="cdM">0</b><span>Minutes</span></div>
+      <div class="cd-cell"><b id="cdS">0</b><span>Seconds</span></div>
+    </div>
+    <p class="married script gold-text" id="married" hidden>We are married!</p>
+    <div class="btn-row reveal">
+      <a class="btn" id="calGoogle" href="#" target="_blank" rel="noopener">Add to Google Calendar</a>
+      <button class="btn btn-ghost" id="calIcs" type="button">Apple / Outlook (.ics)</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. VENUES ============ -->
+<section class="sec sec-light" id="venues" aria-labelledby="venH">
+  <div class="wrap">
+    <h2 class="h-script script gold-text center reveal" id="venH">Where to find us</h2>
+    <div class="venues" id="venueList"></div>
+  </div>
+</section>
+
+<!-- ============ 5. FATHER OF THE DAY (optional) ============ -->
+<section class="sec sec-light father" id="father" hidden aria-labelledby="fatherH">
+  <div class="wrap center reveal">
+    <p class="script gold-text" id="fatherH" data-cfg="father.label"></p>
+    <p class="father-name" data-cfg="father.name"></p>
+    <p class="father-role" data-cfg="father.role"></p>
+  </div>
+</section>
+
+<!-- ============ 6. OUR STORY ============ -->
+<section class="sec sec-story" id="story" aria-labelledby="storyH">
+  <div class="wrap">
+    <h2 class="h-script script gold-text center reveal" id="storyH">Our Story</h2>
+    <p class="story-intro center reveal" data-cfg="story.intro"></p>
+    <ol class="timeline" id="timeline"></ol>
+    <p class="story-close center reveal" data-cfg="story.closing"></p>
+  </div>
+</section>
+
+<!-- ============ 8. TOAST ============ -->
+<section class="sec sec-dark" id="toastSec" aria-labelledby="toastH">
+  <div class="wrap center">
+    <h2 class="h-script script gold-text reveal" id="toastH" data-cfg="toast.title"></h2>
+    <div class="toast-lines" id="toastLines"></div>
+  </div>
+</section>
+
+<!-- ============ 9. RSVP ============ -->
+<section class="sec sec-light" id="rsvp" aria-labelledby="rsvpH">
+  <div class="wrap narrow">
+    <h2 class="h-script script gold-text center reveal" id="rsvpH">RSVP</h2>
+    <p class="lede center reveal">Kindly let us know if you will be joining us. Guests who accept receive a personal QR pass for entry on the day.</p>
+
+    <div class="pass-wrap" id="passWrap" hidden></div>
+
+    <form class="form reveal" id="rsvpForm" novalidate>
+      <div class="field">
+        <label for="fName">Full name</label>
+        <input id="fName" name="name" type="text" autocomplete="name" required aria-describedby="eName">
+        <p class="err" id="eName" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="fPhone">Phone number</label>
+        <input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="ePhone">
+        <p class="err" id="ePhone" role="alert"></p>
+      </div>
+      <fieldset class="field choice" aria-describedby="eAtt">
+        <legend>Will you attend?</legend>
+        <label class="radio"><input type="radio" name="attending" value="yes"><span>Joyfully accept</span></label>
+        <label class="radio"><input type="radio" name="attending" value="no"><span>Regretfully decline</span></label>
+        <p class="err" id="eAtt" role="alert"></p>
+      </fieldset>
+      <div class="field" id="guestsField">
+        <label for="fGuests">Number of guests (including you)</label>
+        <select id="fGuests" name="guests"></select>
+      </div>
+      <div class="field">
+        <label for="fMsg">A message for the couple (optional)</label>
+        <textarea id="fMsg" name="message" rows="3"></textarea>
+      </div>
+      <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn btn-solid" type="submit" id="rsvpBtn">Send my RSVP</button>
+    </form>
+
+    <div class="rsvp-result" id="rsvpResult" role="status" aria-live="polite" hidden></div>
+
+    <div class="btn-row reveal">
+      <a class="btn btn-wa" id="waRsvp" href="#" target="_blank" rel="noopener">RSVP on WhatsApp</a>
+      <div class="call-list" id="callList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10. GIFTS ============ -->
+<section class="sec sec-main" id="gifts" aria-labelledby="giftH">
+  <div class="wrap narrow center">
+    <h2 class="h-script script gold-text reveal" id="giftH">Gifts</h2>
+    <p class="lede reveal" data-cfg="gifts.message"></p>
+    <div class="bank reveal">
+      <p class="bank-label">Bank</p><p class="bank-val" data-cfg="gifts.bank"></p>
+      <p class="bank-label">Account number</p><p class="bank-acc gold-text" id="accNum" data-cfg="gifts.number"></p>
+      <p class="bank-label">Account name</p><p class="bank-val" data-cfg="gifts.name"></p>
+      <button class="btn btn-solid" id="copyAcc" type="button">Copy account number</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 11. FAQ ============ -->
+<section class="sec sec-light" id="faq" aria-labelledby="faqH">
+  <div class="wrap narrow">
+    <h2 class="h-script script gold-text center reveal" id="faqH">Questions</h2>
+    <div class="faq reveal" id="faqList"></div>
+  </div>
+</section>
+
+<!-- ============ 12. VENDORS ============ -->
+<section class="sec sec-dark" id="vendors" aria-labelledby="vendH">
+  <div class="wrap">
+    <h2 class="h-script script gold-text center reveal" id="vendH">Vendors</h2>
+    <ul class="vendor-list reveal" id="vendorList"></ul>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ 13. FOOTER ============ -->
+<footer class="footer">
+  <div class="wrap center">
+    <div class="badge" id="footBadge" aria-hidden="true"></div>
+    <p class="foot-tag" data-cfg="hashtag"></p>
+    <p class="foot-theme" data-cfg="tagline"></p>
+    <div class="arch"><img id="footPhoto" src="assets/hero-2.webp" width="960" height="1200" alt="CID and Nze" loading="lazy"></div>
+    <p class="foot-thanks" data-cfg="footer.thanks"></p>
+    <button class="btn btn-wa" id="shareWa" type="button">Share on WhatsApp</button>
+    <p class="foot-names script gold-text"><span data-cfg="bride.short"></span> &amp; <span data-cfg="groom.short"></span></p>
+  </div>
+</footer>
+</div>
+
+<noscript>
+  <div class="noscript"><h1>CID &amp; Nze</h1><p>Wednesday, 6th January 2027 at 10:00 AM. Ahiazu Mbaise and Amaeke Abam.</p><p>To RSVP please call 08038094818, 07039229960 or 08141310637.</p></div>
+</noscript>
+
+<script src="qr.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
