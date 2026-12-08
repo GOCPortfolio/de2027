@@ -66,7 +66,7 @@ const CONFIG = {
   hero: {
     interval: 6000,
     slides: [
-      { src: 'assets/hero-1.webp', alt: 'CID and Nze standing together in a dark studio' },
+      { src: 'assets/hero-1.webp', alt: "CID playfully covering Nze's eyes" },
       { src: 'assets/hero-2.webp', alt: 'CID and Nze seated close together in white tops and jeans' },
       { src: 'assets/hero-3.webp', alt: 'CID and Nze holding hands in matching blue outfits' }
     ]
