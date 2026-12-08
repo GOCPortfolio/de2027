@@ -10,14 +10,18 @@ const CONFIG = {
   },
   hashtag: '#DE2027',
   tagline: 'Two hearts, one journey, a lifetime of love',
+  verse: { text: '“He has made everything beautiful in its time. Also, he has put eternity into man’s heart…”', ref: 'Ecclesiastes 3:11' },
+  cardClosing: 'Your presence will make our day more special',
   seal: 'D&E',
   bride: {
     short: 'CID', title: 'Miss', given: 'Chinyere Dorothy', surname: 'Igodo',
-    parents: 'Daughter of His Honor Agwu K. Igodo and Lady Theresa K. Igodo'
+    parents: 'Daughter of His Honour Agwu K. Igodo and Lady Theresa K. Igodo',
+    origin: 'of Ibinaji Kingdom, Amaeke Abam, Abia State'
   },
   groom: {
     short: 'Nze', title: 'Mr', given: 'Chigbo Emmanuel', surname: 'Omumuawuike',
-    parents: 'Son of Mr Oliver Omumuawuike and Mrs Ezinne Gladys Okereke'
+    parents: 'Son of the Late Mr Oliver Omumuawuike (Dr. Jim Brown) and Mrs Ezinne Gladys Okereke',
+    origin: 'of Umunomo Ihitteaforukwu, Ahiazu Mbaise, Imo State'
   },
   date: {
     iso: '2027-01-06T10:00:00+01:00',          // exact start, with the Lagos (UTC+1) offset
@@ -34,17 +38,21 @@ const CONFIG = {
   },
   venues: [
     {
-      label: 'Ceremony',
+      label: 'Church Wedding',
       name: 'St. James Anglican Church',
-      sub: 'Ihitteaforuku, Ahiazu Mbaise',
-      address: 'St. James Anglican Church, Ihitteaforuku, Ahiazu Mbaise',
-      mapQuery: 'St. James Anglican Church Ihitteaforuku Ahiazu Mbaise', // TODO: paste the exact Google Maps address when you have it
+      sub: 'Ihitteaforukwu, Ahiazu Mbaise',
+      when: 'Wednesday, 6th January 2027 · 10:00 AM',
+      time: '10:00 AM',
+      address: 'St. James Anglican Church, Ihitteaforukwu, Ahiazu Mbaise',
+      mapQuery: 'St. James Anglican Church Ihitteaforukwu Ahiazu Mbaise', // TODO: paste the exact Google Maps address when you have it
       mapsUrl: ''                                                         // optional: paste a full Google Maps link here to override
     },
     {
-      label: 'Reception',
-      name: "His Honor Igodo's Compound",
+      label: 'Traditional Wedding & Reception',
+      name: "His Honour Igodo's Compound",
       sub: 'Amaeke Abam, Abia State',
+      when: 'Wednesday, 6th January 2027 · 2:00 PM',
+      time: '2:00 PM',
       address: 'HMVG+VWX, Amaeke Abam 442107, Abia',
       mapQuery: 'HMVG+VWX, Amaeke Abam 442107, Abia',
       mapsUrl: ''
@@ -57,20 +65,30 @@ const CONFIG = {
   ],
   hero: {
     interval: 6000,
-    slides: [   // TODO: replace these three placeholder photos (keep the file names or edit them here)
-      { src: 'assets/hero-1.webp', alt: 'CID and Nze, photo one' },
-      { src: 'assets/hero-2.webp', alt: 'CID and Nze, photo two' },
-      { src: 'assets/hero-3.webp', alt: 'CID and Nze, photo three' }
+    slides: [
+      { src: 'assets/hero-1.webp', alt: 'CID and Nze standing together in a dark studio' },
+      { src: 'assets/hero-2.webp', alt: 'CID and Nze seated close together in white tops and jeans' },
+      { src: 'assets/hero-3.webp', alt: 'CID and Nze holding hands in matching blue outfits' }
     ]
   },
-  footerPhoto: { src: 'assets/hero-2.webp', alt: 'CID and Nze' },
+  footerPhoto: { src: 'assets/story-3.webp', alt: 'CID and Nze in an embrace against warm wood panelling' },
+  gallery: [   // full photo, small thumbnail, size of the full photo, caption
+    { src: 'assets/g1.webp', thumb: 'assets/g1-sm.webp', w: 1000, h: 1378, tw: 520, th: 716, alt: "CID playfully covering Nze's eyes" },
+    { src: 'assets/g2.webp', thumb: 'assets/g2-sm.webp', w: 1000, h: 1407, tw: 520, th: 732, alt: "CID and Nze smiling together in a bright white studio" },
+    { src: 'assets/g3.webp', thumb: 'assets/g3-sm.webp', w: 1000, h: 1389, tw: 520, th: 722, alt: "CID and Nze in black outfits against warm wood panelling" },
+    { src: 'assets/g4.webp', thumb: 'assets/g4-sm.webp', w: 1000, h: 1250, tw: 520, th: 650, alt: "Nze standing beside CID, who is seated, in a dark studio" },
+    { src: 'assets/g5.webp', thumb: 'assets/g5-sm.webp', w: 1000, h: 1499, tw: 520, th: 780, alt: "Portrait of CID in a blue gele and sequin dress" },
+    { src: 'assets/g6.webp', thumb: 'assets/g6-sm.webp', w: 1000, h: 1428, tw: 520, th: 743, alt: "CID and Nze holding hands in matching blue outfits" },
+    { src: 'assets/g7.webp', thumb: 'assets/g7-sm.webp', w: 1000, h: 1473, tw: 520, th: 766, alt: "CID and Nze seated close together in white tops and jeans" },
+    { src: 'assets/g8.webp', thumb: 'assets/g8-sm.webp', w: 1000, h: 1282, tw: 520, th: 667, alt: "CID and Nze standing together in a dark studio" }
+  ],
   father: { label: '', name: '', role: '' },   // leave empty to hide the "Father of the Day" section
   story: {
     intro: 'Our story began with nothing magical, just a simple hello, filled with fear, distance and uncertainty, yet somehow we found reasons to choose each other.',
     moments: [
-      { label: 'The beginning', title: 'A simple hello', text: 'Started with a simple hello', photo: '' },
-      { label: 'The friendship', title: 'From hello to friendship', text: 'That hello grew into conversations, conversations blossomed into friendship', photo: '' },
-      { label: 'The love', title: 'A love built to last', text: 'and friendship gradually became a love built on thoughtfulness, sacrifices and difficult decisions.', photo: '' }
+      { label: 'The beginning', title: 'A simple hello', text: 'Started with a simple hello', photo: 'assets/story-1.webp' },
+      { label: 'The friendship', title: 'From hello to friendship', text: 'That hello grew into conversations, conversations blossomed into friendship', photo: 'assets/story-2.webp' },
+      { label: 'The love', title: 'A love built to last', text: 'and friendship gradually became a love built on thoughtfulness, sacrifices and difficult decisions.', photo: 'assets/story-3.webp' }
     ],
     closing: 'We may not have had a perfect journey, but we found something that felt right, and today, that love has brought us here, ready to turn our beautiful story into forever as husband and wife.'
   },
@@ -90,7 +108,7 @@ const CONFIG = {
     codePrefix: 'DE27'
   },
   contact: {
-    phones: ['08038094818', '07039229960', '08141310637'],
+    phones: ['07039229960', '08030920002', '08038094818', '08141310637'],
     whatsapp: '2348038094818',        // international format, no +. Used by the WhatsApp RSVP button
     person: { label: 'Our wedding contact', phone: '08141310637' }
   },
@@ -109,9 +127,13 @@ const CONFIG = {
       cta: 'Chat with us on WhatsApp (+2348027134537)', ctaUrl: 'https://wa.me/2348027134537' }
   ],
   vendors: [   // add more as: { role: 'Photography', name: 'Studio name' }
+    { role: 'Cakes & Surprises', name: 'Kathy Cakes and Surprises' },
+    { role: 'Master of Ceremonies', name: 'MC Achara Man' },
+    { role: 'Live Band', name: 'Blessed Assurance Band, Port Harcourt' },
+    { role: 'Catering', name: "Nk's Catering Services" },
     { role: 'Website Design', name: 'G.O.C | Brand Strategist × AI', url: 'https://wa.me/2348027134537' }
   ],
-  footer: { thanks: 'Thank you for being part of our story. We cannot wait to celebrate with you.' },
+  footer: { thanks: 'Thank you for being part of our story. We cannot wait to celebrate with you.', values: 'Family · Tradition · Love · A Beautiful Beginning', motto: 'Rooted in Culture, United in Love Forever' },
   share: { message: 'You are invited to the wedding of CID & Nze, Wednesday, 6th January 2027. #DE2027' },
   music: { src: 'assets/music.mp3', volume: 0.6 }
 };
@@ -304,7 +326,7 @@ const CONFIG = {
   /* ---------- calendar ---------- */
   function utc(ms) { return new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); }
   var v0 = CONFIG.venues[0], v1 = CONFIG.venues[1];
-  var calDesc = CONFIG.calendar.description + '\nCeremony: ' + v0.name + ', ' + v0.address + '\nReception: ' + v1.name + ', ' + v1.address;
+  var calDesc = CONFIG.calendar.description + '\n' + v0.label + ' (' + v0.time + '): ' + v0.name + ', ' + v0.address + '\n' + v1.label + ' (' + v1.time + '): ' + v1.name + ', ' + v1.address;
   $('#calGoogle').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(CONFIG.calendar.title) +
     '&dates=' + utc(startMs) + '/' + utc(endMs) + '&details=' + encodeURIComponent(calDesc) + '&location=' + encodeURIComponent(v0.name + ', ' + v0.address) + '&ctz=' + encodeURIComponent(CONFIG.date.tz);
   function icsEsc(s) { return String(s).replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;'); }
@@ -323,12 +345,37 @@ const CONFIG = {
     var open = v.mapsUrl || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(v.mapQuery);
     var dir = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(v.mapQuery);
     var c = el('article', 'venue reveal');
-    c.appendChild(el('p', 'venue-label', v.label)); c.appendChild(el('h3', 'venue-name', v.name)); c.appendChild(el('p', 'venue-sub', v.sub)); c.appendChild(el('p', 'venue-addr', v.address));
+    c.appendChild(el('p', 'venue-label', v.label)); c.appendChild(el('h3', 'venue-name', v.name)); c.appendChild(el('p', 'venue-sub', v.sub)); c.appendChild(el('p', 'venue-when', v.when)); c.appendChild(el('p', 'venue-addr', v.address));
     var row = el('div', 'btn-row');
     row.appendChild(el('a', 'btn', 'Open in Google Maps', { href: open, target: '_blank', rel: 'noopener' }));
     row.appendChild(el('a', 'btn btn-ghost', 'Get directions', { href: dir, target: '_blank', rel: 'noopener' }));
     c.appendChild(row); $('#venueList').appendChild(c);
   });
+
+  /* ---------- gallery + lightbox ---------- */
+  (function () {
+    var list = CONFIG.gallery, grid = $('#galleryGrid'), lb = $('#lb'), img = $('#lbImg'), cap = $('#lbCap'), cnt = $('#lbCount'), cur = 0, opener = null;
+    list.forEach(function (g, i) {
+      var b = el('button', 'g-item reveal', null, { type: 'button', 'aria-label': 'Open photo ' + (i + 1) + ' of ' + list.length + ': ' + g.alt });
+      b.appendChild(el('img', null, null, { src: g.thumb, alt: g.alt, width: g.tw, height: g.th, loading: 'lazy', decoding: 'async' }));
+      b.addEventListener('click', function () { open(i, b); }); grid.appendChild(b);
+    });
+    function show(i) { cur = (i + list.length) % list.length; var g = list[cur]; img.src = g.src; img.alt = g.alt; img.width = g.w; img.height = g.h; cap.textContent = g.alt; cnt.textContent = (cur + 1) + ' / ' + list.length; }
+    function open(i, from) { opener = from; show(i); lb.hidden = false; document.documentElement.classList.add('lb-open'); $('#lbClose').focus(); }
+    function close() { lb.hidden = true; document.documentElement.classList.remove('lb-open'); if (opener) opener.focus(); }
+    $('#lbClose').addEventListener('click', close); $('#lbPrev').addEventListener('click', function () { show(cur - 1); }); $('#lbNext').addEventListener('click', function () { show(cur + 1); });
+    var swiped = false;
+    lb.addEventListener('click', function (e) { if (swiped) { swiped = false; return; } if (e.target === lb || e.target.classList.contains('lb-stage')) close(); });
+    document.addEventListener('keydown', function (e) {
+      if (lb.hidden) return;
+      if (e.key === 'Escape') close(); else if (e.key === 'ArrowLeft') show(cur - 1); else if (e.key === 'ArrowRight') show(cur + 1);
+      else if (e.key === 'Tab') { var f = $$('button', lb), first = f[0], last = f[f.length - 1]; if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } }
+    });
+    var sx = null;   // swipe
+    $('.lb-stage', lb).addEventListener('pointerdown', function (e) { sx = e.clientX; });
+    $('.lb-stage', lb).addEventListener('pointerup', function (e) { if (sx === null) return; var d = e.clientX - sx; sx = null; if (Math.abs(d) > 50) { swiped = true; setTimeout(function () { swiped = false; }, 50); show(cur + (d < 0 ? 1 : -1)); } });
+    $('.lb-stage', lb).addEventListener('pointercancel', function () { sx = null; });
+  })();
 
   /* ---------- FAQ ---------- */
   var contactPhone = CONFIG.contact.person.phone;

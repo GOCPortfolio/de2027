@@ -14,9 +14,9 @@ Open `script.js`. Everything is in `CONFIG` at the top: names, parents, date, ve
 
 ## 3. Things you still need to fill in (search `TODO` in script.js)
 1. **Your real website address** (see section 6).
-2. **Three hero photos**: replace `assets/hero-1.webp`, `hero-2.webp`, `hero-3.webp` (portrait, about 960 x 1200 px, WebP). They fade smoothly one into the next every 6 seconds.
-3. **Envelope photo** that slides out of the envelope: replace `assets/envelope-card.webp` (about 900 x 1050 px, a little taller than wide).
-4. **Ceremony address**: paste the exact Google Maps address into `venues[0].mapQuery` (or a full Google Maps link into `mapsUrl`).
+2. **Photos** are already in (the couple's real shoot, photographer logo removed). To swap one, overwrite the file keeping the same name: `hero-1/2/3.webp` (4:5 portrait, 960 x 1200), `envelope-card.webp` (900 x 1050), `story-1/2/3.webp` (640 x 800), gallery `g1.webp` to `g8.webp` (about 1000 px wide) plus a small copy `g1-sm.webp` to `g8-sm.webp` (about 520 px wide). To add or remove gallery photos, edit the `gallery` list in `script.js` (each needs a caption in `alt`).
+3. The photographer's "PERFECT" logo was removed from the photos. If you want to credit the photographer, add their name in the `footer` text.
+4. **Ceremony address** (the card spells the village *Ihitteaforukwu*; confirm the spelling Google Maps uses): paste the exact Google Maps address into `venues[0].mapQuery` (or a full Google Maps link into `mapsUrl`).
 5. **Parking and Accommodation** answers in `faq`.
 6. **Father of the Day** (`father`) and more **vendors** (`vendors`), or leave empty/as is.
 7. **RSVP endpoint** (section 4).

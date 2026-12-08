@@ -94,6 +94,7 @@
         <p class="card-tag" data-cfg="hashtag"></p>
         <p class="card-theme" data-cfg="tagline"></p>
         <p class="card-guest script gold-text" id="cardGuest" hidden></p>
+        <blockquote class="card-verse"><p data-cfg="verse.text"></p><cite data-cfg="verse.ref"></cite></blockquote>
         <p class="card-blessing" id="cardTitle">With the consent and blessings of both families</p>
 
         <div class="person">
@@ -101,6 +102,7 @@
           <p class="p-given" data-cfg="bride.given"></p>
           <p class="p-sur script gold-text" data-cfg="bride.surname"></p>
           <p class="p-parents" data-cfg="bride.parents"></p>
+          <p class="p-origin" data-cfg="bride.origin"></p>
         </div>
         <div class="amp-divider" aria-hidden="true"><img src="assets/swash.svg" alt="" width="220" height="24"><span class="script gold-text">&amp;</span><img src="assets/swash.svg" alt="" width="220" height="24"></div>
         <div class="person">
@@ -108,11 +110,14 @@
           <p class="p-given" data-cfg="groom.given"></p>
           <p class="p-sur script gold-text" data-cfg="groom.surname"></p>
           <p class="p-parents" data-cfg="groom.parents"></p>
+          <p class="p-origin" data-cfg="groom.origin"></p>
         </div>
 
         <p class="card-invite">Joyfully invite you to celebrate our union in marriage on</p>
         <p class="card-date gold-text" data-cfg="date.display"></p>
         <p class="card-time">at <span data-cfg="date.time"></span> prompt</p>
+
+        <p class="card-closing" data-cfg="cardClosing"></p>
 
         <h2 class="mini-h">Colours of the Day</h2>
         <ul class="swatches" id="swatchesCard" aria-label="Colours of the day"></ul>
@@ -166,6 +171,21 @@
     <p class="story-close center reveal" data-cfg="story.closing"></p>
   </div>
 </section>
+
+<!-- ============ 7. GALLERY ============ -->
+<section class="sec sec-light" id="gallery" aria-labelledby="galH">
+  <div class="wrap wide">
+    <h2 class="h-script script gold-text center reveal" id="galH">Gallery</h2>
+    <div class="gallery" id="galleryGrid"></div>
+  </div>
+</section>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="Close photo viewer">&times;</button>
+  <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Previous photo">&#8249;</button>
+  <div class="lb-stage"><img id="lbImg" src="" alt="" draggable="false"></div>
+  <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Next photo">&#8250;</button>
+  <p class="lb-info"><span id="lbCount"></span><span id="lbCap"></span></p>
+</div>
 
 <!-- ============ 8. TOAST ============ -->
 <section class="sec sec-dark" id="toastSec" aria-labelledby="toastH">
@@ -259,8 +279,10 @@
     <div class="badge" id="footBadge" aria-hidden="true"></div>
     <p class="foot-tag" data-cfg="hashtag"></p>
     <p class="foot-theme" data-cfg="tagline"></p>
-    <div class="arch"><img id="footPhoto" src="assets/hero-2.webp" width="960" height="1200" alt="CID and Nze" loading="lazy"></div>
+    <p class="foot-values" data-cfg="footer.values"></p>
+    <div class="arch"><img id="footPhoto" src="assets/story-3.webp" width="640" height="800" alt="CID and Nze" loading="lazy"></div>
     <p class="foot-thanks" data-cfg="footer.thanks"></p>
+    <p class="foot-motto" data-cfg="footer.motto"></p>
     <button class="btn btn-wa" id="shareWa" type="button">Share on WhatsApp</button>
     <p class="foot-names script gold-text"><span data-cfg="bride.short"></span> &amp; <span data-cfg="groom.short"></span></p>
   </div>
@@ -268,7 +290,7 @@
 </div>
 
 <noscript>
-  <div class="noscript"><h1>CID &amp; Nze</h1><p>Wednesday, 6th January 2027 at 10:00 AM. Ahiazu Mbaise and Amaeke Abam.</p><p>To RSVP please call 08038094818, 07039229960 or 08141310637.</p></div>
+  <div class="noscript"><h1>CID &amp; Nze</h1><p>Wednesday, 6th January 2027. Church wedding 10:00 AM at St. James Anglican Church, Ihitteaforukwu. Traditional wedding and reception 2:00 PM at Amaeke Abam.</p><p>To RSVP please call 07039229960, 08030920002, 08038094818 or 08141310637.</p></div>
 </noscript>
 
 <script src="qr.js"></script>
