@@ -130,7 +130,7 @@ const CONFIG = {
     { role: 'Cakes & Surprises', name: 'Kathy Cakes and Surprises' },
     { role: 'Master of Ceremonies', name: 'MC Achara Man' },
     { role: 'Live Band', name: 'Blessed Assurance Band, Port Harcourt' },
-    { role: 'Catering', name: "Nk's Catering Services" },
+    { role: 'Catering', name: "NG's Catering Services" },
     { role: 'Website Design', name: 'G.O.C | Brand Strategist × AI', url: 'https://wa.me/2348027134537' }
   ],
   footer: { thanks: 'Thank you for being part of our story. We cannot wait to celebrate with you.', values: 'Family · Tradition · Love · A Beautiful Beginning', motto: 'Rooted in Culture, United in Love Forever' },
